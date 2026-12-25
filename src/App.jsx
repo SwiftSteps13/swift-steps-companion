@@ -570,6 +570,8 @@ const WEEK_PROMPTS = {
   ],
 };
 
+const CHAT_DOWN = "i can't answer right now. that's on my end, not you. try me again in a bit. if you need someone right now, call or text 988.";
+
 // ---------- Local persistence ----------
 const STORAGE_KEYS = {
   currentEra: "ss-current-era",
@@ -1135,10 +1137,10 @@ function ChatView({ era, weekInEra }) {
         body: JSON.stringify({ era: era.name, week: weekInEra, messages: apiMessages }),
       });
       const data = await response.json();
-      const reply = data.content?.find((c) => c.type === "text")?.text || "i'm here. say it again when you're ready.";
+      const reply = data.content?.find((c) => c.type === "text")?.text || CHAT_DOWN;
       setMessages([...newMessages, { role: "assistant", content: reply }]);
     } catch (err) {
-      setMessages([...newMessages, { role: "assistant", content: "something glitched on my end. i'm still here though, try again in a sec." }]);
+      setMessages([...newMessages, { role: "assistant", content: CHAT_DOWN }]);
     } finally {
       setLoading(false);
     }

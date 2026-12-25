@@ -89,8 +89,10 @@ export default async function handler(req, res) {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-4-5-20250929",
-        max_tokens: 1000,
+        // If chat stops working, check that this model hasn't been retired.
+        model: "claude-sonnet-5-6",
+        max_tokens: 4000, // includes the model's thinking, replies stay short
+        output_config: { effort: "low" },
         system: SYSTEM_PROMPT + contextNote(era, week),
         messages: list,
       }),
@@ -99,6 +101,7 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
+      console.error("Anthropic error:", response.status, data?.error?.type, data?.error?.message);
       return res.status(response.status).json(data);
     }
 
