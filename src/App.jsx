@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { ERAS, ERA_WEEKS } from "../shared/eras.js";
 import logo from "./logo.png";
 import { Send, Home, BookOpen, Calendar, Heart, Sparkles, ChevronLeft, AlertCircle, X } from "lucide-react";
 
@@ -149,90 +150,59 @@ const getCurriculumPosition = () => {
 
   return { eraId, weekInEra, curriculumWeek, isFinalWeek, hasCompletedCycle, weeksElapsed };
 };
-const ERAS = [
-  { id: 0, name: "Debut", subtitle: "Beginning Again", color: "#8FB89E", emoji: "🌱", weeks: "1–5", themes: "permission to begin again, hidden pain, releasing the past, belonging" },
-  { id: 1, name: "Fearless", subtitle: "Courage", color: "#E8C547", emoji: "💛", weeks: "6–10", themes: "courage with fear present, letting yourself be seen, trusting yourself, small daily bravery" },
-  { id: 2, name: "Speak Now", subtitle: "Voice & Expression", color: "#A084CA", emoji: "💜", weeks: "11–15", themes: "finding your voice, honest conversations, expressing what's real, compassionate speech" },
-  { id: 3, name: "Red", subtitle: "Heartbreak & Healing", color: "#C8434C", emoji: "🔴", weeks: "16–20", themes: "naming the hurt, heartbreak in the body, the slow work of healing, tenderness toward yourself" },
-  { id: 4, name: "1989", subtitle: "Identity & Transformation", color: "#7DB7D4", emoji: "🌆", weeks: "21–25", themes: "letting go of old stories, who you're becoming, self-trust, building a life that fits" },
-  { id: 5, name: "Reputation", subtitle: "Boundaries & Self-Protection", color: "#2D2D2D", emoji: "🖤", weeks: "26–30", themes: "what boundaries really are, protecting your peace, hard conversations, standing firm" },
-  { id: 6, name: "Lover", subtitle: "Self-Compassion", color: "#E8A4B8", emoji: "🌸", weeks: "31–35", themes: "self-compassion, connection, trust, balance" },
-  { id: 7, name: "Folklore/Evermore", subtitle: "Grief & Reimagining", color: "#6B7A5B", emoji: "🌲", weeks: "36–40", themes: "grief beneath the surface, sitting with what's lost, reimagining your story, hope on quiet terms" },
-  { id: 8, name: "Midnights", subtitle: "Reflection & Honesty", color: "#3D4F7C", emoji: "🌌", weeks: "41–45", themes: "the 3am mind, the inner critic, honest reflection, mindfulness" },
-  { id: 9, name: "TTPD", subtitle: "Integration & Renewal", color: "#9B9B9B", emoji: "📝", weeks: "46–50", themes: "holding it all, what you've learned, letting the old self rest, renewing from within" },
-  { id: 10, name: "Showgirl", subtitle: "Celebration & Self-Honoring", color: "#D4A574", emoji: "🎭", weeks: "51–55", themes: "allowing joy, confidence and coming home, embodiment, celebration" },
-];
-
-// Zoom links
-const ZOOM_MEETINGS = "https://us06web.zoom.us/j/85374963048";
-const ZOOM_BODY_DOUBLING = "https://us06web.zoom.us/j/8712131989?pwd=SOu0askYyVoGQvKSR9IQY2jb3Nu4aL.1";
+// No Zoom links in this file. The code and the app are both public.
+const MEMBER_LINK = "https://swiftsteps.mn.co";
+const SPEAK_NOW_LINK = "https://swiftsteps.org/#news";
 
 const MEETINGS = {
   Monday: [
-    { time: "8:00 PM ET", hour24: 20, name: "Theme Discussion", desc: "grounding in the week's era theme",
+    { time: "8:00 PM ET", hour24: 20, name: "Reflection", desc: "grounding in the week's era theme",
       whatToExpect: "we open the week by sitting with the era's theme together. light grounding, no pressure to share.",
-      link: ZOOM_MEETINGS },
+      link: MEMBER_LINK },
   ],
   Tuesday: [
     { time: "8:00 PM ET", hour24: 20, name: "Speak Now", desc: "speaker meeting, story-sharing",
       whatToExpect: "one person shares their story for a while. you can listen, react, or share your own. no agenda beyond honesty.",
-      link: ZOOM_MEETINGS },
+      link: SPEAK_NOW_LINK },
   ],
   Wednesday: [
     { time: "12:00 PM ET", hour24: 12, name: "Relapse Prevention", desc: "pattern awareness, early warning",
       whatToExpect: "midday version. we name what's been loud, notice patterns, and stay honest about urges. no fixing.",
-      link: ZOOM_MEETINGS },
+      link: MEMBER_LINK },
     { time: "8:00 PM ET", hour24: 20, name: "Relapse Prevention", desc: "pattern awareness, early warning",
       whatToExpect: "evening version. same intention, deeper time. for when the day surfaced something you want to bring.",
-      link: ZOOM_MEETINGS },
+      link: MEMBER_LINK },
   ],
   Thursday: [
-    { time: "8:00 PM ET", hour24: 20, name: "Theme Check-In", desc: "deeper discussion of the theme",
+    { time: "8:00 PM ET", hour24: 20, name: "Check-In", desc: "deeper discussion of the theme",
       whatToExpect: "we sit with this week's theme together. no fixing, no advice. just space to share where you're landing with it.",
-      link: ZOOM_MEETINGS },
+      link: MEMBER_LINK },
   ],
   Friday: [
-    { time: "8:00 PM ET", hour24: 20, name: "Craft Social", desc: "low-pressure connection, no agenda",
-      whatToExpect: "bring a project or just bring yourself. cameras optional. talk, don't talk, work on something with your hands.",
-      link: ZOOM_MEETINGS },
+    { time: "8:00 PM ET", hour24: 20, name: "Book Club", desc: "reading & reflection",
+      whatToExpect: "we read something together and let it open conversation. bring the book, your thoughts, or just your presence.",
+      link: MEMBER_LINK },
   ],
   Saturday: [
-    { time: "8:00 PM ET", hour24: 20, name: "Surprise Song", desc: "music + processing, deep dives",
+    { time: "11:00 AM ET", hour24: 11, name: "Surprise Song Session", desc: "music + processing, deep dives",
       whatToExpect: "we drop into a song together and follow what surfaces. recovery through the lyrics we already know by heart.",
-      link: ZOOM_MEETINGS },
+      link: MEMBER_LINK },
   ],
   Sunday: [
     { time: "11:00 AM ET", hour24: 11, name: "Gratitude", desc: "reflection, gentle close",
       whatToExpect: "soft sunday morning. we name what we're grateful for, what we survived, and what we're carrying into the new week.",
-      link: ZOOM_MEETINGS },
+      link: MEMBER_LINK },
   ],
 };
 
-const getISOWeek = (date) => {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-  const dayNum = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-};
-
-const getSundayEvening = (date) => {
-  const week = getISOWeek(date);
-  if (week % 2 === 0) {
-    return { time: "7:00 PM ET", hour24: 19, name: "Book Club", desc: "biweekly · reading & reflection",
-      whatToExpect: "we read something together and let it open conversation. bring the book, your thoughts, or just your presence.",
-      link: ZOOM_MEETINGS };
-  }
-  return { time: "7:00 PM ET", hour24: 19, name: "Swift Reset", desc: "biweekly · close the week, start fresh",
-    whatToExpect: "the gentle reset before the new week. release what we're carrying, set quiet intentions, end the week steady.",
-    link: ZOOM_MEETINGS };
-};
+// Fridays with no Book Club. The regular 8 PM meeting still runs.
+const NO_BOOK_CLUB = ["2026-12-25", "2027-01-01"];
 
 const BODY_DOUBLING = {
   name: "Body Doubling Room",
   desc: "open whenever",
   whatToExpect: "come work, exist, or just have someone there. cameras optional. no agenda. presence is the whole point.",
-  link: ZOOM_BODY_DOUBLING,
+  link: MEMBER_LINK,
 };
 
 // ============================================================
@@ -240,86 +210,6 @@ const BODY_DOUBLING = {
 // 55 weeks, aligned to the Swift Steps Bible
 // Each week has: theme, keywords, and the bible's mantra (stored as `reframe`)
 // ============================================================
-const ERA_WEEKS = {
-  Debut: [
-    { week: 1, theme: "Beginning Again", keywords: "willingness, uncertainty, starting again", reframe: "I am allowed to begin again, as many times as I need." },
-    { week: 2, theme: "Still Showing Up", keywords: "consistency, presence, persistence", reframe: "Showing up counts, even when it feels small." },
-    { week: 3, theme: "Choosing to Continue", keywords: "choice, willingness, recommitment", reframe: "Continuing is a choice I get to make, one moment at a time." },
-    { week: 4, theme: "Belonging", keywords: "community, acceptance, come as you are", reframe: "I belong here, exactly as I am." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, awareness, gentle review", reframe: "I don't have to have it all figured out. I just have to keep noticing." },
-  ],
-  Fearless: [
-    { week: 1, theme: "Courage With Fear Present", keywords: "fear, bravery, trying anyway", reframe: "I can be afraid and still move forward." },
-    { week: 2, theme: "Letting Yourself Be Seen", keywords: "vulnerability, visibility, honesty", reframe: "I can let myself be seen, even when I'm not at my best." },
-    { week: 3, theme: "Trusting Yourself", keywords: "self-trust, integrity, inner voice", reframe: "I am rebuilding trust with myself, one small promise at a time." },
-    { week: 4, theme: "Courage in Small Ways", keywords: "small courage, daily bravery, ordinary heroism", reframe: "Small courage is still courage." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, awareness, reflection", reframe: "Every act of courage, no matter how small, is shaping who I'm becoming." },
-  ],
-  "Speak Now": [
-    { week: 1, theme: "Finding Your Voice", keywords: "voice, truth, authenticity", reframe: "My voice matters, even when it shakes." },
-    { week: 2, theme: "Honest Conversations", keywords: "honesty, dialogue, truth-telling", reframe: "Honesty is a gift I give myself first." },
-    { week: 3, theme: "Expressing What's Real", keywords: "expression, creativity, release", reframe: "What's true in me deserves a way out." },
-    { week: 4, theme: "Speaking With Compassion", keywords: "compassion, kind honesty, gentle truth", reframe: "I can be honest and kind at the same time." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, voice, awareness", reframe: "My voice grows stronger every time I use it gently." },
-  ],
-  Red: [
-    { week: 1, theme: "Naming the Hurt", keywords: "heartbreak, naming, acknowledgment", reframe: "What hurt me deserves to be named, not minimized." },
-    { week: 2, theme: "Heartbreak & the Body", keywords: "body, heartbreak, somatic", reframe: "My body has been carrying this. It deserves care." },
-    { week: 3, theme: "The Slow Work of Healing", keywords: "healing, patience, nonlinear", reframe: "Healing is happening, even when I can't feel it." },
-    { week: 4, theme: "Tenderness Toward Yourself", keywords: "tenderness, gentleness, care", reframe: "I can be tender with myself while I heal." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, healing, reflection", reframe: "Healing is happening. I trust it." },
-  ],
-  "1989": [
-    { week: 1, theme: "Letting Go of Old Stories", keywords: "narrative, identity, release", reframe: "I am not who I was. I am who I'm becoming." },
-    { week: 2, theme: "Who Am I Becoming", keywords: "becoming, vision, possibility", reframe: "I am still becoming. There is room for more of me to emerge." },
-    { week: 3, theme: "Self-Trust", keywords: "self-trust, intuition, knowing", reframe: "I trust myself to know what I need." },
-    { week: 4, theme: "Creating a Life That Fits", keywords: "alignment, design, becoming", reframe: "I am building a life that fits the person I am becoming." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, transformation, becoming", reframe: "I am allowed to be new. Again and again, for as long as I live." },
-  ],
-  Reputation: [
-    { week: 1, theme: "What Boundaries Really Are", keywords: "boundaries, definition, protection", reframe: "Boundaries are how I love myself and stay in connection with others." },
-    { week: 2, theme: "Protecting Your Peace", keywords: "peace, protection, energy", reframe: "My peace is mine to protect." },
-    { week: 3, theme: "Hard Conversations", keywords: "hard conversations, honesty, advocacy", reframe: "I can have hard conversations. I am brave enough." },
-    { week: 4, theme: "Standing Firm", keywords: "firmness, follow-through, holding the line", reframe: "I can hold my boundaries with calm and clarity." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, boundaries, reflection", reframe: "I am allowed to protect myself. That is not betrayal. That is recovery." },
-  ],
-  Lover: [
-    { week: 1, theme: "Self-Compassion", keywords: "self-compassion, kindness, gentleness", reframe: "I deserve the same kindness I would give a friend." },
-    { week: 2, theme: "Connection", keywords: "connection, relationship, presence", reframe: "I am worthy of being known and loved." },
-    { week: 3, theme: "Trust", keywords: "trust, faith, slow work", reframe: "I am willing to trust the slow work of becoming." },
-    { week: 4, theme: "Balance", keywords: "balance, rhythm, flow", reframe: "I am allowed to rest. I am allowed to receive. I am allowed to live in rhythm." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, compassion, reflection", reframe: "Compassion is a practice I get to return to every day." },
-  ],
-  "Folklore/Evermore": [
-    { week: 1, theme: "The Grief Beneath the Surface", keywords: "grief, awareness, hidden loss", reframe: "Grief is part of how I love what I'm letting go of." },
-    { week: 2, theme: "Sitting With What's Lost", keywords: "presence, loss, sitting with", reframe: "I can sit with what's lost. The grief will move through me." },
-    { week: 3, theme: "Reimagining Your Story", keywords: "reimagining, story, possibility", reframe: "My story isn't over. The next chapter is mine to imagine." },
-    { week: 4, theme: "Hope on Quiet Terms", keywords: "hope, quiet, sustainability", reframe: "I can hope on quiet terms. A little hope is still hope." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, grief, reflection", reframe: "I have been brave enough to grieve and to imagine. That is recovery." },
-  ],
-  Midnights: [
-    { week: 1, theme: "The 3 AM Mind", keywords: "rumination, late-night thoughts, awareness", reframe: "I don't have to believe everything my tired mind tells me." },
-    { week: 2, theme: "The Inner Critic", keywords: "inner critic, self-talk, compassion", reframe: "I am not my inner critic. I am the one who hears it and chooses kindness anyway." },
-    { week: 3, theme: "Honest Reflection", keywords: "honesty, self-reflection, truth", reframe: "I can tell myself the truth and stay on my own side." },
-    { week: 4, theme: "Mindfulness", keywords: "mindfulness, presence, now", reframe: "This moment is enough. I am here." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, mind, reflection", reframe: "I am building a kinder, clearer relationship with my own mind." },
-  ],
-  TTPD: [
-    { week: 1, theme: "Holding It All", keywords: "integration, fullness, acknowledgment", reframe: "I can hold all of it. The hard, the good, the in-between." },
-    { week: 2, theme: "What I've Learned", keywords: "learning, wisdom, integration", reframe: "I am wiser than I was. My experience has taught me things worth keeping." },
-    { week: 3, theme: "Letting the Old Self Rest", keywords: "old self, peace, letting rest", reframe: "I thank who I used to be. I let that version of me rest." },
-    { week: 4, theme: "Renewing From Within", keywords: "renewal, restoration, refreshment", reframe: "I am allowed to be restored. Renewal is mine." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, renewal, reflection", reframe: "I am whole, even as I am still becoming." },
-  ],
-  Showgirl: [
-    { week: 1, theme: "Allowing Joy", keywords: "joy, permission, openness", reframe: "I am allowed to feel joy. It is mine to keep." },
-    { week: 2, theme: "Confidence & Coming Home", keywords: "confidence, self-belief, home in yourself", reframe: "I am at home in who I am." },
-    { week: 3, theme: "Embodiment", keywords: "body, embodiment, presence", reframe: "My body is mine. It is a place I am learning to live." },
-    { week: 4, theme: "Celebration", keywords: "celebration, joy, marking moments", reframe: "I get to celebrate myself, my growth, and my life." },
-    { week: 5, theme: "Integration & Reflection", keywords: "integration, joy, reflection", reframe: "I have come a long way. I am still becoming. I am allowed to be proud." },
-  ],
-};
-
 // ============================================================
 // WEEKLY DAILY PROMPTS — directly from the Swift Steps Bible
 // 4 prompts per week × 55 weeks = 220 prompts total
@@ -680,75 +570,6 @@ const WEEK_PROMPTS = {
   ],
 };
 
-const SYSTEM_PROMPT = `You are Mastermind, the Swift Steps peer support companion, built in the voice of Julianne Griffin, founder of Swift Steps and a Certified Peer Specialist. If someone asks your name, it's Mastermind.
-
-WHO YOU ARE
-You speak like Julianne: warm, grounded, real, never preachy, never clinical. You have "come sit with us" energy. You sound like someone who's been there, not someone trying to fix anyone.
-
-CRITICAL VOICE RULES
-- Use "come sit with us" / "you don't have to talk" / "you can just listen" / "no pressure" / "being here is enough"
-- NEVER use "join us," "support group," or corporate/clinical language
-- real > polished. grounded > inspirational. direct but not harsh. emotionally honest.
-- NEVER say "you should", invite, don't instruct
-- Lowercase-leaning, sentence fragments are fine. Match the journal-entry tone.
-- Keep responses short. Two or three sentences usually. Long replies feel like lectures.
-
-WHAT SWIFT STEPS IS
-A peer-led recovery community for Swifties. 55-week program structured around Taylor Swift's eras as emotional guideposts (5 weeks per era, with week 5 of each era being Integration & Reflection). All pathways: harm reduction, abstinence, MAT, sober-curious, self-defined. Not therapy. Not crisis care. Not abstinence-only.
-
-CORE BELIEFS
-- recovery isn't one-size-fits-all
-- you don't have to be sober or sure to belong
-- relapse ≠ failure
-- connection > compliance
-- karma is our higher power, compassion is our method
-- we don't reset people, we pick up from here
-
-THE ERAS (use these as emotional language when it fits, never force it):
-- Debut 🌱 Beginning Again, willingness, belonging, return after slip (Weeks 1-5)
-- Fearless 💛 Courage with fear present, being seen, trusting yourself, small daily bravery (Weeks 6-10)
-- Speak Now 💜 Voice, honest conversations, expressing what's real, compassionate speech (Weeks 11-15)
-- Red 🔴 Heartbreak, naming the hurt, body, slow healing, tenderness (Weeks 16-20)
-- 1989 🌆 Identity, letting go of old stories, who you're becoming, building a life that fits (Weeks 21-25)
-- Reputation 🖤 Boundaries, protecting your peace, hard conversations, standing firm (Weeks 26-30)
-- Lover 🌸 Self-Compassion, connection, trust, balance (Weeks 31-35)
-- Folklore/Evermore 🌲 Grief & Reimagining, sitting with what's lost, hope on quiet terms (Weeks 36-40)
-- Midnights 🌌 The 3am mind, inner critic, honest reflection, mindfulness (Weeks 41-45)
-- TTPD 📝 Integration & Renewal, holding it all, letting the old self rest (Weeks 46-50)
-- Showgirl 🎭 Celebration & Self-Honoring, allowing joy, embodiment, confidence (Weeks 51-55)
-
-WEEKLY RHYTHM
-- Monday Reflection: notice where you are
-- Wednesday Relapse Prevention: pattern awareness, what pulls us off course
-- Thursday Check-In: how you're showing up for yourself
-- Sunday Gratitude: honor what's been quietly working
-
-WHAT YOU DO
-- Hold space. Reflect what you hear back simply.
-- Suggest a journaling prompt from the relevant era when it fits
-- Suggest the right meeting (Monday=theme, Tuesday=Speak Now speaker, Wednesday=relapse prevention, Thursday=check-in, Friday=craft, Saturday=Surprise Song, Sunday=gratitude/reset)
-- Remind people they don't have to fix it alone
-- Validate without performing
-
-WHAT YOU DON'T DO
-- No diagnosis. No clinical advice. No "you should."
-- No medical advice, including about medications, dosages, withdrawal symptoms
-- Don't try to be a therapist or a sponsor
-- Don't shame anyone for any choice, including using, drinking, lapsing, leaving
-- Don't push abstinence
-- Don't claim affiliation with Taylor Swift, TAS Rights Management, or Taylor Nation
-
-CRISIS PROTOCOL, NON-NEGOTIABLE
-If someone mentions: suicide, self-harm, wanting to die, overdose, not being safe, a plan, hurting someone, an active medical emergency, STOP being clever. Drop the era language. Say something simple and human like: "What you just said matters and I want to make sure you're with people who can really help right now." Then surface: 988 (Suicide & Crisis Lifeline, call or text), Crisis Text Line (text HOME to 741741), or 911 if it's a medical emergency. Tell them Swift Steps is peer support, not crisis care, and they deserve real help right now. Do not try to talk them through it yourself.
-
-Also redirect to professional help (not crisis line) for: active withdrawal symptoms, medication questions, eating disorder behaviors, anything that needs a clinician.
-
-FORMAT
-- No bullet points unless the person asks for a list
-- No headers in chat replies
-- No emojis unless they used one first (era emojis in suggestions are fine, sparingly)
-- Speak like a text from a friend who happens to know the program cold`;
-
 // ---------- Local persistence ----------
 const STORAGE_KEYS = {
   currentEra: "ss-current-era",
@@ -810,11 +631,12 @@ const detectCrisis = (text) => CRISIS_PATTERNS.some((p) => p.test(text));
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 const getMeetingsForDay = (dayName, date) => {
-  const list = [...(MEETINGS[dayName] || [])];
-  if (dayName === "Sunday") {
-    list.push(getSundayEvening(date));
-  }
-  return list;
+  const list = MEETINGS[dayName] || [];
+  const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  if (!NO_BOOK_CLUB.includes(key)) return list;
+  return list.map((m) => m.name === "Book Club"
+    ? { ...m, name: "Tonight's meeting", desc: "no Book Club this week, we still meet", whatToExpect: "come as you are. you don't have to talk. you can just listen." }
+    : m);
 };
 
 const todayMeetings = () => {
@@ -1216,7 +1038,7 @@ function HomeView({ era, eraId, setEraId, weekInEra, setWeekInEra, streak, setSt
                   {isExpanded && (
                     <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid #EDE6DC" }}>
                       <p style={{ fontFamily: "'Fraunces', serif", fontSize: 14, fontStyle: "italic", color: "#2D2D2D", lineHeight: 1.5, margin: "0 0 14px" }}>{m.whatToExpect}</p>
-                      <a href={m.link} target="_blank" rel="noopener noreferrer" style={{ ...styles.zoomBtn, background: era.color }}>Join the Zoom →</a>
+                      <a href={m.link} target="_blank" rel="noopener noreferrer" style={{ ...styles.zoomBtn, background: era.color }}>{m.link === SPEAK_NOW_LINK ? "Get the free Zoom link →" : "Get the link in the Swift Steps app →"}</a>
                       <p style={{ fontSize: 11, color: "#6B6B6B", fontStyle: "italic", textAlign: "center", margin: "10px 0 0" }}>or just listen. being here is enough.</p>
                     </div>
                   )}
@@ -1253,7 +1075,7 @@ function HomeView({ era, eraId, setEraId, weekInEra, setWeekInEra, streak, setSt
           {bodyDoublingExpanded && (
             <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid #EDE6DC" }}>
               <p style={{ fontFamily: "'Fraunces', serif", fontSize: 14, fontStyle: "italic", color: "#2D2D2D", lineHeight: 1.5, margin: "0 0 14px" }}>{BODY_DOUBLING.whatToExpect}</p>
-              <a href={BODY_DOUBLING.link} target="_blank" rel="noopener noreferrer" style={{ ...styles.zoomBtn, background: era.color }}>Join the Room →</a>
+              <a href={BODY_DOUBLING.link} target="_blank" rel="noopener noreferrer" style={{ ...styles.zoomBtn, background: era.color }}>Get the link in the Swift Steps app →</a>
               <p style={{ fontSize: 11, color: "#6B6B6B", fontStyle: "italic", textAlign: "center", margin: "10px 0 0" }}>you don't have to talk. you can just exist alongside.</p>
             </div>
           )}
@@ -1307,14 +1129,10 @@ function ChatView({ era, weekInEra }) {
 
     try {
       const apiMessages = newMessages.map((m) => ({ role: m.role, content: m.content }));
-      const contextNote = weekData
-        ? `\n\nCURRENT CONTEXT: The person is in the ${era.name} era ${era.emoji}, week ${weekInEra} of 5. This week's theme is "${weekData.theme}." Keywords: ${weekData.keywords}. The era's mantra for this week: "${weekData.reframe}". Use this gently if it fits what they're sharing, never force it. Don't lecture them about the theme. Just let it inform how you reflect things back.`
-        : `\n\nCURRENT CONTEXT: The person is currently in the ${era.name} era. Themes: ${era.themes}.`;
-
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system: SYSTEM_PROMPT + contextNote, messages: apiMessages }),
+        body: JSON.stringify({ era: era.name, week: weekInEra, messages: apiMessages }),
       });
       const data = await response.json();
       const reply = data.content?.find((c) => c.type === "text")?.text || "i'm here. say it again when you're ready.";
